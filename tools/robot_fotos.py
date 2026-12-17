@@ -37,7 +37,7 @@ forzar = os.environ.get('FORZAR') == '1'
 for clave, c in fotos.items():
     if clave.startswith('_'):
         continue
-    if not forzar and os.path.exists(f'img/{clave}.jpg') and clave in creditos and not c.get('archivo'):
+    if not forzar and os.path.exists(f'img/{clave}.jpg') and clave in creditos and not c.get('archivo') and not creditos[clave].get('respaldo'):
         continue
     if c.get('archivo') and creditos.get(clave, {}).get('archivo') == 'File:' + c['archivo'] and os.path.exists(f'img/{clave}.jpg'):
         continue
@@ -73,6 +73,18 @@ for clave, c in fotos.items():
     if not ok:
         print('SIN FOTO para', clave, file=sys.stderr)
 
+# Respaldo: ninguna foto queda vacía (se recorta una foto buena ya bajada)
+RESPALDO = ['hero2', 'motor', 'hero1', 'hero3', 'panel', 'galeria1', 'motos', 'aceite', 'paso3', 'galeria4']
+buenas = [k for k in RESPALDO if os.path.exists(f'img/{k}.jpg') and k in creditos]
+for i, (clave, c) in enumerate([x for x in fotos.items() if not x[0].startswith('_')]):
+    if os.path.exists(f'img/{clave}.jpg') or not buenas:
+        continue
+    src = buenas[i % len(buenas)]
+    im = ImageOps.fit(Image.open(f'img/{src}.jpg').convert('RGB'), (c['ancho'], c['alto']), Image.LANCZOS)
+    im.save(f'img/{clave}.jpg', quality=82, optimize=True, progressive=True)
+    creditos[clave] = dict(creditos[src]); creditos[clave]['respaldo'] = True
+    print(clave, '<- respaldo', src)
+
 json.dump(creditos, open('img/creditos.json', 'w'), ensure_ascii=False, indent=1)
 
 # ---------- Vista previa para compartir el enlace (1200x630) ----------
@@ -84,8 +96,9 @@ def fuente(url, tam):
 
 BARLOW = 'https://github.com/google/fonts/raw/main/ofl/barlowcondensed/BarlowCondensed-ExtraBold.ttf'
 BARLOW_M = 'https://github.com/google/fonts/raw/main/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf'
-if os.path.exists('img/hero1.jpg'):
-    base = Image.open('img/hero1.jpg').convert('RGB')
+HEROE = next((f'img/{k}.jpg' for k in ('hero1', 'hero2', 'motor') if os.path.exists(f'img/{k}.jpg')), None)
+if HEROE:
+    base = Image.open(HEROE).convert('RGB')
     og = ImageOps.fit(base, (1200, 630), Image.LANCZOS)
     sombra = Image.new('L', (1200, 630)); ds = ImageDraw.Draw(sombra)
     for x in range(1200):
