@@ -5,7 +5,7 @@ import json, io, os, sys, urllib.request, urllib.parse
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 UA = {'User-Agent': 'VibrasPositivasHM-TallerPro/1.0 (haroldco45@users.noreply.github.com)'}
-SITIO = os.environ.get('SITIO', 'taller-pro.netlify.app')
+SITIO = os.environ.get('SITIO', 'taller-pro-vibras.netlify.app')
 LICENCIAS_OK = ('cc0', 'public domain', 'cc by', 'cc-by', 'pdm', 'no restrictions')
 
 def get(url):
