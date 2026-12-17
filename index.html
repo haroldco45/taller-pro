@@ -1,131 +1,141 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taller Pro - VIBRAS POSITIVAS HM 2026</title>
-    <!-- Tailwind CSS para diseño rápido y moderno -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-        .pwa-card { transition: transform 0.2s; }
-        .pwa-card:active { transform: scale(0.98); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller Pro · Mecánica de confianza</title>
+<meta name="description" content="Taller de mecánica con órdenes digitales: fotos del ingreso, cotización que apruebas desde el celular y estado de tu vehículo en vivo.">
+<meta name="theme-color" content="#0d1015">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taller Pro · Tu vehículo en buenas manos">
+<meta property="og:description" content="Agenda tu cita, aprueba la cotización desde el celular y sigue la reparación en vivo.">
+<meta property="og:image" content="https://raw.githubusercontent.com/haroldco45/taller-pro/main/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/haroldco45/taller-pro/main/img/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-
-    <!-- Header / Navbar -->
-    <nav class="bg-blue-700 text-white p-4 shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-xl font-bold tracking-tight">VIBRAS POSITIVAS HM <span class="text-blue-200 text-sm">2026</span></h1>
-            <i class="fas fa-bars text-2xl"></i>
-        </div>
+<header class="barra" id="barra">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" id="marca">TALLER <b>PRO</b></a>
+    <nav>
+      <a href="#servicios" class="ancho" data-t>Servicios</a>
+      <a href="#como" class="ancho" data-t>Cómo funciona</a>
+      <a href="#consulta" class="ancho" data-t>Consultar mi vehículo</a>
+      <a href="#contacto" class="ancho" data-t>Contacto</a>
+      <button class="btn-idioma" onclick="cambiarIdioma()">English</button>
     </nav>
+  </div>
+</header>
 
-    <!-- Main Content -->
-    <main class="container mx-auto p-4 pb-24">
-        
-        <!-- Dashboard Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-blue-500">
-                <p class="text-gray-500 text-xs uppercase font-bold">En Taller</p>
-                <p class="text-2xl font-bold">12</p>
-            </div>
-            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-green-500">
-                <p class="text-gray-500 text-xs uppercase font-bold">Hoy</p>
-                <p class="text-2xl font-bold">$1.2M</p>
-            </div>
-            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-yellow-500">
-                <p class="text-gray-500 text-xs uppercase font-bold">Pendientes</p>
-                <p class="text-2xl font-bold">5</p>
-            </div>
-            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-red-500">
-                <p class="text-gray-500 text-xs uppercase font-bold">Repuestos</p>
-                <p class="text-2xl font-bold">Bajo</p>
-            </div>
-        </div>
-
-        <!-- Módulo de Recepción (Formulario) -->
-        <section class="bg-white p-6 rounded-2xl shadow-md mb-8">
-            <h2 class="text-lg font-bold mb-4 flex items-center text-gray-800">
-                <i class="fas fa-car-side mr-2 text-blue-600"></i> Nueva Recepción
-            </h2>
-            <div class="space-y-4">
-                <input type="text" placeholder="Placa del Vehículo" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                <div class="grid grid-cols-2 gap-4">
-                    <input type="text" placeholder="Marca" class="p-3 border border-gray-300 rounded-lg outline-none">
-                    <input type="text" placeholder="Modelo" class="p-3 border border-gray-300 rounded-lg outline-none">
-                </div>
-                <textarea placeholder="Diagnóstico inicial / Motivo de ingreso" class="w-full p-3 border border-gray-300 rounded-lg h-24 outline-none"></textarea>
-                
-                <div class="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300 text-center cursor-pointer hover:bg-gray-100">
-                    <i class="fas fa-camera text-3xl text-gray-400 mb-2"></i>
-                    <p class="text-sm text-gray-500">Tomar Fotos de Ingreso</p>
-                </div>
-                <button class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg shadow-lg active:bg-blue-800 transition">REGISTRAR ENTRADA</button>
-            </div>
-        </section>
-
-        <!-- Módulo de Liquidación y Facturación -->
-        <section class="bg-white p-6 rounded-2xl shadow-md">
-            <h2 class="text-lg font-bold mb-4 flex items-center text-gray-800">
-                <i class="fas fa-file-invoice-dollar mr-2 text-green-600"></i> Liquidación de Orden
-            </h2>
-            <div id="lista-repuestos" class="mb-4 text-sm text-gray-600">
-                <div class="flex justify-between border-b py-2">
-                    <span>Filtro de Aceite</span>
-                    <span class="font-bold">$45,000</span>
-                </div>
-                <div class="flex justify-between border-b py-2">
-                    <span>Aceite Sintético (x4)</span>
-                    <span class="font-bold">$160,000</span>
-                </div>
-            </div>
-            <div class="space-y-4">
-                <div class="flex justify-between items-center text-xl font-bold text-gray-900 mb-6">
-                    <span>TOTAL:</span>
-                    <span id="total-val">$205,000</span>
-                </div>
-                <button onclick="alert('Generando factura bajo derechos de VIBRAS POSITIVAS HM 2026')" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg shadow-lg active:bg-green-800 transition">
-                    FINALIZAR Y ENVIAR POR WHATSAPP
-                </button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer Fijo (Navegación Móvil) -->
-    <footer class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around p-3 text-gray-500">
-        <div class="flex flex-col items-center text-blue-600">
-            <i class="fas fa-home text-xl"></i>
-            <span class="text-[10px] mt-1">Inicio</span>
-        </div>
-        <div class="flex flex-col items-center">
-            <i class="fas fa-tools text-xl"></i>
-            <span class="text-[10px] mt-1">Taller</span>
-        </div>
-        <div class="flex flex-col items-center">
-            <i class="fas fa-box text-xl"></i>
-            <span class="text-[10px] mt-1">Stock</span>
-        </div>
-        <div class="flex flex-col items-center">
-            <i class="fas fa-user-cog text-xl"></i>
-            <span class="text-[10px] mt-1">Admin</span>
-        </div>
-    </footer>
-
-    <!-- Copyright Credit -->
-    <div class="text-center p-8 text-gray-400 text-xs mb-20">
-        <p>&copy; 2026 Vibras Positivas HM</p>
-        <p>Todos los derechos reservados</p>
+<section class="hero" id="inicio">
+  <div class="diapo activa" data-fondo="hero1"></div>
+  <div class="diapo" data-fondo="hero2"></div>
+  <div class="diapo" data-fondo="hero3"></div>
+  <div class="contenido contenedor">
+    <span class="etiqueta" id="ciudad-hero">Caucasia, Antioquia</span>
+    <h1 id="titulo-hero">Taller <span>Pro</span></h1>
+    <p class="lead" id="eslogan">Tu vehículo en buenas manos</p>
+    <div class="acciones">
+      <a class="btn btn-p" href="#cita" data-t>Agendar cita</a>
+      <a class="btn btn-l" href="#consulta" style="color:#fff" data-t>Consultar mi vehículo</a>
     </div>
+    <div class="puntos" id="puntos"><i class="activo"></i><i></i><i></i></div>
+  </div>
+</section>
 
-    <!-- Script para funcionalidad básica -->
-    <script>
-        // Aquí puedes conectar con Firebase para que los datos sean reales
-        console.log("Sistema Automotriz VIBRAS POSITIVAS HM Inicializado.");
-    </script>
+<div class="cinta"><div id="cinta"></div></div>
+
+<section class="seccion" id="servicios">
+  <div class="contenedor">
+    <span class="etiqueta" data-t>Mecánica de confianza</span>
+    <h2 data-t>Servicios</h2>
+    <div class="servicios" id="lista-servicios"></div>
+  </div>
+</section>
+
+<section class="seccion" id="como" style="background:linear-gradient(180deg,var(--fondo),#10151c)">
+  <div class="contenedor">
+    <span class="etiqueta">Taller Pro</span>
+    <h2 data-t>Cómo funciona</h2>
+    <div class="pasos">
+      <div class="paso aparece"><img data-foto="paso1" alt=""><div><b>01</b><h3 data-t>Recibimos tu vehículo</h3><p class="suave" data-t>Te enviamos fotos del ingreso y el inventario firmado.</p></div></div>
+      <div class="paso aparece"><img data-foto="paso2" alt=""><div><b>02</b><h3 data-t>Diagnóstico y cotización</h3><p class="suave" data-t>Apruebas la cotización desde tu celular, sin llamadas.</p></div></div>
+      <div class="paso aparece"><img data-foto="paso3" alt=""><div><b>03</b><h3 data-t>Reparación en vivo</h3><p class="suave" data-t>Sigues el estado de tu vehículo en tiempo real con tu enlace.</p></div></div>
+      <div class="paso aparece"><img data-foto="paso4" alt=""><div><b>04</b><h3 data-t>Entrega con garantía</h3><p class="suave" data-t>Recibes el detalle de todo lo hecho y te avisamos el próximo mantenimiento.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="contenedor doble">
+    <form class="formulario aparece" id="consulta" autocomplete="off">
+      <div class="franja"></div>
+      <span class="etiqueta" data-t>Tu vehículo, en vivo</span>
+      <h3 data-t>Consultar mi vehículo</h3>
+      <p class="suave" data-t>Escribe los datos que te dimos al recibir tu vehículo.</p>
+      <div class="fila">
+        <div class="campo"><label data-t>Placa</label><input id="c-placa" required maxlength="8" style="text-transform:uppercase" placeholder="ABC123"></div>
+        <div class="campo"><label data-t>Número de orden</label><input id="c-codigo" required placeholder="OT-00012"></div>
+      </div>
+      <div class="campo"><label data-t>Últimos 4 dígitos de tu celular</label><input id="c-cel4" required inputmode="numeric" maxlength="4" pattern="\d{4}"></div>
+      <button class="btn-p" style="width:100%" data-t>Consultar</button>
+    </form>
+    <form class="formulario aparece" id="cita" autocomplete="on">
+      <div class="franja"></div>
+      <span class="etiqueta" data-t>Agendar cita</span>
+      <h3 data-t>Pide tu turno y te esperamos con todo listo.</h3>
+      <div class="fila">
+        <div class="campo"><label data-t>Nombre completo</label><input id="a-nombre" required autocomplete="name"></div>
+        <div class="campo"><label data-t>Celular</label><input id="a-cel" required inputmode="tel" autocomplete="tel" placeholder="3001234567"></div>
+      </div>
+      <div class="fila">
+        <div class="campo"><label data-t>Placa</label><input id="a-placa" maxlength="8" style="text-transform:uppercase"></div>
+        <div class="campo"><label data-t>Servicio</label><select id="a-servicio"></select></div>
+      </div>
+      <div class="fila">
+        <div class="campo"><label data-t>Fecha</label><input id="a-fecha" type="date" required></div>
+        <div class="campo"><label data-t>Hora</label><input id="a-hora" type="time" value="08:00"></div>
+      </div>
+      <div class="campo"><label data-t>Nota (opcional)</label><input id="a-nota" maxlength="300"></div>
+      <button class="btn-p" style="width:100%" data-t>Solicitar cita</button>
+    </form>
+  </div>
+</section>
+
+<section class="seccion" style="padding-top:20px">
+  <div class="contenedor">
+    <div class="galeria">
+      <img data-foto="galeria1" alt=""><img data-foto="galeria2" alt=""><img data-foto="galeria3" alt=""><img data-foto="galeria4" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="contacto">
+  <div class="contenedor">
+    <h2 data-t>Contacto</h2>
+    <div class="contacto">
+      <div class="tarjeta"><b data-t>Dirección</b><span id="k-dir"></span></div>
+      <div class="tarjeta"><b data-t>Horario</b><span id="k-horario"></span></div>
+      <div class="tarjeta"><b>WhatsApp</b><span id="k-wa"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="contenedor" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
+    <span>© <span id="anio"></span> <span id="pie-nombre">Taller Pro</span> · <a href="https://vibraspositivashm.netlify.app" target="_blank" rel="noopener" data-t>Hecho por Vibras Positivas HM</a></span>
+    <span><a href="creditos.html" data-t>Créditos de las fotos</a> · <a href="panel.html" data-t>Acceso del taller</a></span>
+  </div>
+</footer>
+<a class="btn btn-wa flotante-wa oculto" id="wa-flotante" target="_blank" rel="noopener" data-t>Escribir por WhatsApp</a>
+
+<script src="comun.js"></script>
+<script src="publico.js"></script>
 </body>
 </html>

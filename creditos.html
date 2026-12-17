@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos de las fotos · Taller Pro</title><link rel="stylesheet" href="app.css"></head>
+<body><main class="contenedor" style="padding:40px 0">
+<a href="index.html">← Taller Pro</a>
+<h1 style="font-size:44px;margin-top:16px" data-t>Créditos de las fotos</h1>
+<p class="suave">Fotos reales de Wikimedia Commons con licencias libres. / Real photos from Wikimedia Commons under free licenses.</p>
+<div id="lista" class="lista"></div></main>
+<script src="comun.js"></script>
+<script>
+traducirDom();
+fetch(REPO_RAW + 'img/creditos.json').then((r) => r.ok ? r.json() : fetch('img/creditos.json').then((x) => x.json())).catch(() => fetch('img/creditos.json').then((x) => x.json())).then((c) => {
+  const tmp = document.createElement('div');
+  $('#lista').innerHTML = Object.entries(c).map(([k, v]) => { tmp.innerHTML = v.autor || ''; return `<div class="renglon" style="cursor:default"><div><b>${esc(k)}</b> · <a href="${esc(v.pagina)}" target="_blank" rel="noopener">${esc(String(v.archivo).replace(/^File:/, ''))}</a><br><span class="suave">${esc(tmp.textContent.trim())} · ${esc(v.licencia || '')}</span></div><img src="${fotoUrl(k)}" style="width:70px;height:70px;object-fit:cover;border-radius:8px"></div>`; }).join('');
+}).catch(() => { $('#lista').innerHTML = '<p class="suave">—</p>'; });
+</script></body></html>

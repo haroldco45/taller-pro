@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel del taller · Taller Pro</title>
+<meta name="theme-color" content="#0d1015">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Taller Pro · Sistema para talleres de mecánica">
+<meta property="og:description" content="Órdenes de trabajo, repuestos, mecánicos, caja y reportes desde el celular. Vibras Positivas HM.">
+<meta property="og:image" content="https://raw.githubusercontent.com/haroldco45/taller-pro/main/img/og.jpg">
+<link rel="manifest" href="manifest-panel.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="panel-body">
+
+<section class="login" id="login" data-fondo="panel">
+  <form class="tarjeta" id="f-login">
+    <a class="marca" href="index.html" id="marca-login">TALLER <b>PRO</b></a>
+    <p class="suave" id="login-texto" data-t>Clave del taller</p>
+    <div class="campo"><input type="password" id="clave" required autocomplete="current-password" placeholder="••••"></div>
+    <button class="btn-p" style="width:100%" data-t>Entrar</button>
+    <p style="margin:16px 0 0;display:flex;justify-content:space-between"><button type="button" class="btn-idioma" onclick="cambiarIdioma()">English</button><a href="index.html" class="suave" data-t>Página pública</a></p>
+  </form>
+</section>
+
+<div id="app" class="oculto">
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="index.html" target="_blank" id="marca" style="font-size:22px">TALLER <b>PRO</b></a>
+      <span class="reloj" id="reloj"></span>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn-p btn-s" onclick="abrirOrden()" data-t>Nueva orden</button>
+        <button class="btn-idioma" onclick="cambiarIdioma()">English</button>
+        <button class="btn-l btn-s" onclick="salir()" data-t>Salir</button>
+      </span>
+    </div>
+  </header>
+  <nav class="pestanas contenedor" id="pestanas">
+    <button data-v="tablero" class="activa" data-t>Tablero</button>
+    <button data-v="ordenes" data-t>Órdenes</button>
+    <button data-v="vehiculos" data-t>Vehículos</button>
+    <button data-v="citas" data-t>Citas</button>
+    <button data-v="inventario" data-t>Inventario</button>
+    <button data-v="recordatorios" data-t>Recordatorios</button>
+    <button data-v="reportes" data-t>Reportes</button>
+    <button data-v="ajustes" data-t>Ajustes</button>
+  </nav>
+  <main class="contenedor vista" id="vista"></main>
+</div>
+
+<div id="impresion"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="comun.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
