@@ -241,3 +241,12 @@ footer.pie { border-top: 1px solid var(--linea); padding: 30px 0 90px; color: va
   @page { margin: 12mm; }
 }
 .solo-impresion { display: none; }
+@media (max-width: 640px) {
+  .cabecera .reloj { display: none; }
+  .cabecera .marca { font-size: 19px !important; }
+  .cabecera .contenedor { gap: 8px; }
+  .cabecera .btn-idioma, .cabecera .btn-s { padding: 6px 9px; font-size: 12px; }
+  .hoja-cuerpo { padding: 10px; }
+  .bloque { padding: 14px; }
+  .kpi b { font-size: 28px; }
+}
